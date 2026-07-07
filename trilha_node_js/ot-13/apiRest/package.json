@@ -1,0 +1,13 @@
+{
+  "name": "apirest",
+  "version": "1.0.0",
+  "description": "API REST de UFs - OT 13 (busca e tratamento de erros)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

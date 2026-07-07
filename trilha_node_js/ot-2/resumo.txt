@@ -1,0 +1,14 @@
+Node.js é um ambiente que permite rodar JavaScript fora do navegador — direto no seu computador ou servidor. Antes dele, JavaScript só rodava dentro do Chrome, Firefox, etc. Com o Node, você consegue criar servidores, manipular arquivos, acessar banco de dados, tudo com JS.
+NPM (Node Package Manager) é o gerenciador de pacotes do Node. Pensa nele como uma "loja de ferramentas": 
+quando você precisa de algo que o Node não tem por padrão (ex: trabalhar com datas, estilizar o terminal, 
+conectar a um banco), você "compra" (instala) um pacote do NPM com um único comando.
+Módulo fs (File System) é um módulo nativo do Node (já vem instalado) que permite criar, ler, atualizar, 
+renomear e deletar arquivos do sistema.
+
+Ferramentas Utilizadas
+Ferramenta         O que é                                   Como usar
+fs               - Módulo nativo para manipular arquivos    -  const     fs = require('fs')
+superheroes      - Pacote NPM com lista de super-herói     -   snpm install superheroes
+chalk@2.4.2      - Pacote NPM para colorir texto no terminal - npm install 
+chalk@2.4.2moment - Pacote NPM para formatar data           -   snpm install moment
+npm init -y      - Inicializa o projeto criando o package.json -Roda uma vez na pasta do projetorequire()Função do Node para importar módulosconst x = require('nome-do-pacote')

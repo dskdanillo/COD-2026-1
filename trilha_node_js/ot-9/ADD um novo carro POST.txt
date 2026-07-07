@@ -1,0 +1,20 @@
+1. Abra o Thunder Client no VSCode 
+2. Clique em "New Request" (botão azul)
+
+3. No topo, troque o método de GET para POST:
+
+Selecione POST na lista
+
+4. No campo da URL (ao lado do método), digite:
+localhost:3000/cars
+
+5. Logo abaixo, clique na aba "Body"
+6. Dentro do Body, você vai Clique em "Form-encode"
+7. Vai aparecer uma tabelinha com campos "name" e "value". Preencha assim, uma linha para cada dado:
+
+
+
+
+8. Marque o checkbox ✅ 
+9. Clique no botão azul "Send" (canto superior direito)
+10. No painel de resposta (Response), você deve ver algo como:

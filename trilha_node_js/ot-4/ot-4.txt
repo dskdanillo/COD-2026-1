@@ -1,0 +1,20 @@
+OT 04 — Express.JS
+Esta OT cobre 3 projetos práticos (o primeiro item é só teoria). Vamos lá!
+
+Explicação do Assunto
+
+O que é Express.js?
+Express.js é um framework para Node.js — pense nele como um "facilitador". Sem o Express, 
+criar um servidor com rotas exige muito código manual (como vimos na OT anterior). Com ele, 
+o mesmo resultado sai com muito menos código e de forma mais organizada.
+Analogia: o Node.js puro é como construir uma casa tijolo por tijolo. O Express é como usar 
+uma estrutura pré-fabricada — você ainda constrói, mas muito mais rápido.
+O que são Rotas?
+
+Rota é o caminho que o usuário acessa no navegador. Por exemplo:
+
+localhost:3000/ → página inicial
+localhost:3000/sobre → página sobre
+localhost:3000/contato → página de contato
+
+Cada rota pode retornar um conteúdo diferente!

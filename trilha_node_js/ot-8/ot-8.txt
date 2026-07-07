@@ -1,0 +1,32 @@
+Explicação do assunto
+Nesta OT você aprendeu a criar uma rota do tipo DELETE no Express, que serve para remover um item de uma lista (no caso, um "game") que está sendo simulada por um array em memória (fazendo o papel de banco de dados).
+A ideia central é:
+
+Cada item do array tem uma posição (índice) — 0, 1, 2, 3...
+Para remover um item, você precisa dizer qual posição deletar
+Essa posição é passada via parâmetro de rota (/:index), da mesma forma que já fizemos ao atualizar (PUT) um game
+O método splice() do JavaScript é quem realmente remove o elemento do array na posição informada
+
+É o mesmo raciocínio de um banco de dados real (DELETE FROM games WHERE id = X), só que aqui o "id" é a posição no array.
+------------------------------------------------------------------------------------------------------------
+
+Express     -  Framework que cria o servidor e gerencia as rotas (GET, POST, PUT, DELETE)
+app.delete()  - Método do Express que define uma rota que responde a requisições HTTP DELETE
+req.params   - Objeto que contém os parâmetros passados na URL (ex: /:index)
+Array.splice()  -  Método nativo do JS que remove (ou adiciona) elementos de um array em uma posição específica
+res.json()     -  Envia uma resposta em formato JSON para quem fez a requisição
+nodemon     -  Ferramenta que reinicia o servidor automaticamente a cada alteração no código
+Thunder Client    -  Extensão do VSCode usada para testar as rotas da API (GET, POST, PUT, DELETE) sem precisar de front-end
+
+-----------------------------------------------------------------------------------------------------------------
+
+cd caminho/da/pasta/ListaDeGames
+
+npm install
+baixa e instala o Express e o nodemon (só precisa rodar isso uma vez, ou toda vez que mudar o package.json)
+
+npx nodemon index.js
+liga o servidor. Se aparecer Servidor rodando na porta 3080, deu certo ✅
+Depois disso, abra o navegador e acesse:
+
+http://localhost:3080

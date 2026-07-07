@@ -1,0 +1,3 @@
+cd caminho/da/pasta/CrudCarros
+npm install
+npx nodemon index.js

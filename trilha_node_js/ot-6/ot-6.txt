@@ -1,0 +1,71 @@
+Explicação do assunto
+
+Na OT-05 você aprendeu a buscar/listar dados (rota GET). Agora a OT-06 te ensina a receber dados enviados pelo usuário para cadastrar algo novo — no caso, um novo jogo.
+Para isso entra em cena o método HTTP POST, usado sempre que o cliente (navegador, app, Thunder Client) precisa enviar informações para o servidor (diferente do GET, que só busca/lê).
+O fluxo é:
+
+O cliente envia um JSON no corpo (body) da requisição com os dados do jogo
+O Express precisa de um "tradutor" para entender esse JSON recebido → é o express.json()
+A rota POST captura esses dados (req.body)
+Os dados são guardados dentro do array games (com .push())
+O servidor responde confirmando que deu certo (res.send("OK"))
+
+--------------------------------------------------------------------------------------------------------------------
+
+express.json() - Middleware nativo do Express  - Faz o "parse" (tradução) do JSON que vem no corpo da requisição, transformando em objeto JS acessível via req.body
+
+app.use() - Registra um middleware global - Roda antes de todas as rotas, preparando a aplicação
+
+Rota POST (app.post) - Tipo de rota para enviar/criar dados - Diferente do GET, não pode ser acessada digitando a URL no navegador — precisa de uma ferramenta como Thunder Client
+
+req.body  - Objeto com os dados enviados pelo cliente  - Só funciona depois de configurar express.json()
+
+Object shorthand  - Recurso do JS moderno - { title, studio, price } é igual a { title: title, studio: studio, price: price } quando o nome da variável é igual ao nome da propriedade
+
+.push() - Método de array do JavaScript - Adiciona um novo item ao final do array, em memória
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+COMO RODAR
+
+1. Abra o terminal do VS Code dentro dessa pasta (botão direito na pasta → "Abrir no Terminal", ou Ctrl + ')
+
+2. Confirme que o index.js está lá:
+dir
+(deve aparecer o index.js listado)
+
+3. Inicialize o projeto (cria o package.json):
+npm init -y
+
+4. Instale o Express:
+npm install express
+
+5. Instale o Nodemon globalmente (se ainda não tiver):
+npm install -g nodemon
+
+6. Rode o servidor:
+npx nodemon index.js
+
+Se tudo der certo, o terminal deve mostrar:
+[nodemon] starting `node index.js`
+Servidor rodando!
+Aí você acessa http://localhost:3080 no navegador (deve listar os jogos) e testa a rota POST http://localhost:3080/novogame pelo Thunder Client.
+
+2️⃣ Agora, como inserir um jogo (passo a passo no Thunder Client)
+Passo 1: Clique no ícone do raio (Thunder Client) na lateral do VS Code
+Passo 2: Clique em "New Request"
+Passo 3: Mude o método de GET para POST (tem um menu dropdown do lado esquerdo da URL)
+Passo 4: Na barra de URL, digite:
+http://localhost:3080/novogame
+Passo 5: Clique na aba "Body" (logo abaixo da URL)
+Passo 6: Dentro de Body, clique na opção "JSON"
+Passo 7: No campo de texto que aparece, digite:
+json{
+  "title": "FIFA 19",
+  "studio": "EA",
+  "price": 25
+}
+Passo 8: Clique no botão "Send"
+Passo 9: Do lado direito deve aparecer a resposta OK
+Passo 10: Agora vá na outra aba (a rota GET, http://localhost:3080/) e clique em Send de novo — o jogo "FIFA 19" deve aparecer no final da lista!

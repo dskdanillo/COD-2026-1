@@ -1,0 +1,62 @@
+Essa OT ensina a editar um jogo que já existe na lista (diferente da OT-06, que só criava jogos novos).
+
+Para isso entra o método HTTP PUT, usado quando você quer atualizar um dado já existente (e não criar um novo).
+
+O grande conceito novo aqui é o parâmetro de rota (:index). Até agora nossas rotas tinham caminho fixo (/, /novogame). 
+
+Agora a rota vai ter uma parte variável na URL — ex: /novogame/5 — onde o 5 representa a posição (índice) do jogo dentro do array games que queremos editar.
+
+É a mesma lógica de um banco de dados real: lá você usa um id para identificar qual registro editar; aqui, como nosso "banco" é só um array em memória, usamos o índice da posição (0, 1, 2, 3...) como se fosse o id.
+
+--------------------------------------------------------------------------------------------------------------------
+Ferramentas
+
+ - Rota PUT (app.put) - Método HTTP usado para atualizar um dado existente - Diferente do POST (que cria), o PUT modifica algo que já existe.
+ - Parâmetro de rota (:index) - Parte variável da URL - Em /novogame/:index, o :index vira uma "caixinha" que recebe qualquer valor passado na URL (ex: /novogame/5 → index = "5")
+ - req.params - Objeto com os parâmetros capturados da URL - Usamos const { index } = req.params para extrair o valor do :index
+ - Índice de array - Posição de um item dentro do array (começa em 0) - games[5] acessa o 6º item da lista (índice 0 é o 1º)
+ - Reatribuição de posição no array  - games[index] = {...} - Substitui o objeto inteiro que está naquela posição por um novo objeto
+
+
+
+----------------------------------------------------------------------
+
+Instalar as dependências (se ainda não tiver feito nessa pasta)
+npm init -y
+npm install express
+
+3️⃣ Rodar o servidor
+npx nodemon index.js
+Deve aparecer:
+[nodemon] starting `node index.js`
+Servidor rodando!
+⚠️ Não feche esse terminal nem mexa nele — deixe rodando.
+
+4️⃣ Ver os jogos atuais e seus índices
+Abra o Thunder Client (ícone do raio na lateral) → New Request:
+
+Método: GET
+URL: http://localhost:3080/
+Clique em Send
+
+Anote o índice de cada jogo (o 1º item é índice 0, o 2º é 1, etc).
+5️⃣ Editar um jogo (repita esse passo 5 vezes, para 5 jogos diferentes)
+Crie uma New Request:
+
+Mude o método para PUT
+URL: http://localhost:3080/novogame/0 (troque o 0 pelo índice do jogo que vai editar)
+Clique na aba Body → escolha JSON
+Digite o novo jogo:
+
+json{
+  "title": "Nome do jogo novo",
+  "studio": "Estúdio novo",
+  "price": 50
+}
+
+Clique em Send
+
+A resposta já deve trazer a lista inteira atualizada.
+
+
+--------------------------------------------------------------------------

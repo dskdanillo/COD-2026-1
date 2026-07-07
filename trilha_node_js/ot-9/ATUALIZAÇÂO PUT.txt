@@ -1,0 +1,21 @@
+1. Clique em "New Request"
+2. Troque o método para PUT (na caixinha onde estava "GET"/"POST")
+3. No campo da URL, digite:
+localhost:3000/cars/update/0
+
+O 0 no final é o índice do carro que você quer editar. Como o Fiesta está na posição 0, é ele que vai ser atualizado.
+
+4. Clique na aba "Body" → depois em "Form-encode" (igual fizemos no POST)
+5. Preencha os campos assim:
+name (coluna esquerda)value (coluna direita)nomeKapreco40000marcaFord
+6. Marque os checkboxes ✅ dos 3 campos
+7. Clique em Send
+8. No Response, deve aparecer:
+json{
+  "nome": "Ka",
+  "preco": "40000",
+  "marca": "Ford"
+}
+
+conferir:
+http://localhost:3000

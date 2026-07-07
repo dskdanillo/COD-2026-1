@@ -1,0 +1,25 @@
+
+
+Ferramentas Utilizadas
+
+node index.js  -  Comando para executar um arquivo JS -  Roda o arquivo no terminal via Node
+new Date()     -  Objeto nativo do JS                 -   Retorna data/hora atual do sistema
+cli-color      -  Biblioteca externa (NPM)            -   Adiciona cores e estilos ao console.log
+require("http") - Módulo nativo do Node               -   Cria um servidor web sem instalar nada
+require("fs")   - Módulo nativo do Node               -   Lê e escreve arquivos no sistema
+npm install     - Gerenciador de pacotes              -   Instala bibliotecas externas no projeto
+
+------------------------------------------------------------------------------------------------------
+
+Projeto 1 — Saudação:
+bashnode index.js
+
+Projeto 2 — Cores (instalar dependência primeiro):
+bashnpm init -y
+npm install cli-color
+node index.js
+
+Projetos 3 e 4 — Servidor:
+bashnode index.js
+# Depois abra o navegador em: http://localhost:8081
+# Para parar o servidor: Ctrl + C

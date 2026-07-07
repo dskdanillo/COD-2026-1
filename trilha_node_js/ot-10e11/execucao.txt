@@ -1,0 +1,28 @@
+/*cd apiRest
+npm init -y          # cria o package.json (se ainda não existir)
+npm install express  # instala o Express
+node index.js        # inicia o servidor
+Testando:
+
+A estrutura final do zip é exatamente essa:
+apiRest/
+├── dados/
+│   └── dados.js      (coleção com as 27 UFs)
+├── index.js           (código limpo, sem comentários soltos)
+├── package.json
+└── package-lock.json
+Passo a passo pra usar:
+
+Apague as pastas antigas que estavam bagunçadas.
+Extraia esse apiRest.zip em algum lugar (ex: área de trabalho).
+Abra a pasta apiRest no VS Code.
+No terminal, dentro da pasta apiRest, rode:
+
+powershellnpm install
+node index.js
+
+Deve aparecer: Servidor iniciado na porta 8080
+Teste no navegador ou Thunder Client:
+
+http://localhost:8080/ufs
+http://localhost:8080/ufs/24

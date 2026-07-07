@@ -1,0 +1,27 @@
+Atividade da OT-06 (questionário teórico)
+Essa OT pede 10 respostas teóricas para o repositório. Aqui vão as respostas que você pode usar como base (recomendo reescrever um pouco com suas palavras antes de entregar):
+1. O que é Node.js e por que é popular?
+É um ambiente de execução que permite rodar JavaScript fora do navegador, no servidor. É popular por ser rápido (motor V8 do Chrome), usar a mesma linguagem do front-end, ter um ecossistema gigante de pacotes (npm) e lidar bem com muitas conexões simultâneas (modelo assíncrono/não-bloqueante).
+2. Diferença entre Node.js e Apache?
+Apache é um servidor web tradicional que cria uma nova thread (processo) para cada requisição — consome mais memória sob alta carga. Node.js usa um modelo de single-thread com event loop assíncrono, lidando com várias requisições sem bloquear o processo principal, o que o torna mais leve para aplicações com muitas conexões em tempo real.
+3. Como iniciar um projeto com npm?
+Com npm init -y, que cria automaticamente o package.json (arquivo que guarda informações do projeto e suas dependências), aceitando as configurações padrão.
+4. O que é Express.js e qual seu papel?
+É um framework para Node.js que simplifica a criação de servidores e APIs, fornecendo um sistema de rotas, middlewares e tratamento de requisições/respostas HTTP de forma mais simples do que usando o módulo nativo http do Node.
+5. O que é middleware no Express?
+É uma função que roda entre a requisição chegar e a resposta ser enviada. Ela pode modificar req/res, validar dados, ou interromper o fluxo. Exemplo: express.json(), que prepara o req.body antes da rota processar os dados.
+6. Como rotear solicitações HTTP no Express?
+Usando métodos como app.get(caminho, callback), app.post(caminho, callback), app.put(...), app.delete(...), onde caminho é a URL e callback recebe (req, res) para processar a requisição e enviar resposta.
+7. O que é o body-parser e por que é útil?
+É o middleware responsável por interpretar o corpo (body) das requisições (geralmente em JSON) e disponibilizar essas informações em req.body. No Express moderno, isso já vem embutido via express.json(), sem precisar instalar pacote separado.
+8. Principais métodos HTTP usados em rotas Express?
+
+GET → buscar/ler dados
+POST → criar novos dados
+PUT (ou PATCH) → atualizar dados existentes
+DELETE → remover dados
+
+9. Como lidar com erros em um aplicativo Express?
+Pode-se usar blocos try/catch dentro das rotas, validar dados antes de processar, e criar um middleware de tratamento de erros (uma função com 4 parâmetros: (err, req, res, next)) que captura erros não tratados e responde de forma padronizada.
+10. O que é uma API RESTful e como o Express ajuda a criar uma?
+É um padrão de arquitetura para APIs baseado nos métodos HTTP (GET, POST, PUT, DELETE) e em recursos identificados por URLs (ex: /games, /games/1). O Express facilita isso porque já fornece um sistema de rotas que mapeia exatamente esses métodos e caminhos de forma organizada.
