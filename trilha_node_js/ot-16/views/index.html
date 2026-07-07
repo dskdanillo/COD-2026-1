@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de tarefas NodeJS</title>
+
+    <!-- CSS próprio da aplicação, servido pela pasta /public -->
+    <link href="/public/style.css" rel="stylesheet" />
+
+    <!-- Bootstrap CSS, usado para estilizar rapidamente o card e o formulário -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS do SweetAlert2 (OT 16): precisa vir como <link>, na parte de CSS do documento,
+         antes do conteúdo do body, para que os estilos do alerta já estejam disponíveis. -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/sweetalert2.min.css">
+</head>
+<body class="container">
+
+    <div class="tarefas">
+        <h3>TODOLIST NODE</h3>
+
+        <!-- Formulário de inserção de nova tarefa.
+             method="post" -> envia os dados para a rota app.post('/') do index.js.
+             onsubmit="return validarFormulario()" -> antes de enviar, chama a função JS que
+             garante que o campo não está vazio. Se a função retornar false, o envio é cancelado. -->
+        <form class="d-flex" method="post" onsubmit="return validarFormulario()">
+            <input type="text" class="form-control" name="task" />
+            <!-- o atributo name="task" precisa bater exatamente com req.body.task no index.js -->
+            <input type="submit" name="acao" class="btn btn-primary" value="Inserir" />
+        </form>
+
+        <!-- Bloco EJS: percorre o array taskList (que veio do res.render no index.js) e
+             imprime cada tarefa, junto com um link para deletar aquela posição específica. -->
+        <% for(let i = 0; i < taskList.length; i++){ %>
+
+            <p>
+                <%= taskList[i] %>
+                <!-- <%= %> (com igual) imprime o valor na tela -->
+
+                | <a href="/deletar/<%= i %>"><i class="bi bi-trash"></i></a>
+                <!-- o link aponta para /deletar/<posição no array>. Ao clicar, o navegador faz
+                     um GET nessa rota, que remove o item e re-renderiza a página. -->
+            </p>
+
+        <% } %>
+        <!-- <% %> (sem igual) executa lógica JS pura, sem imprimir nada -->
+    </div>
+
+    <!-- Bootstrap JS (opcional, usado caso precise de componentes interativos do Bootstrap) -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+    <!-- Script do SweetAlert2 (OT 16): diferente do CSS (que é <link>), o JS entra como
+         <script>, e precisa ficar ANTES do nosso próprio <script> que usa Swal.fire(...),
+         senão a função Swal ainda não existiria quando nosso código rodasse. -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/sweetalert2.all.min.js"></script>
+
+    <script>
+        // Validação do lado do cliente: impede o envio do formulário se o campo de texto
+        // estiver vazio (ou só com espaços em branco).
+        function validarFormulario() {
+            var tarefa = document.getElementsByName("task")[0].value;
+            if (tarefa.trim() === '') {
+                // Troca do alert() nativo do navegador (feio e sem estilo) pelo Swal.fire(...),
+                // que exibe um modal estilizado, com ícone, título e texto configuráveis.
+                Swal.fire({
+                    icon: 'error',                                    // ícone de "erro" (um X vermelho)
+                    title: 'Oops...',                                 // título em destaque
+                    text: 'Por favor, preencha a tarefa antes de enviar.' // mensagem principal
+                });
+                return false; // cancela o envio do formulário
+            }
+            return true; // permite o envio do formulário
+        }
+    </script>
+</body>
+</html>
