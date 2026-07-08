@@ -1,6 +1,7 @@
 OT 05 - Rotas com Express - Parte I
 1️⃣ Explicação do assunto
-Essa OT te apresenta o Express, um framework para Node.js que facilita muito a criação de servidores web e APIs. Sem ele, criar um servidor com Node "puro" exigiria bem mais código.
+Essa OT te apresenta o Express, um framework para Node.js que facilita muito a criação de 
+servidores web e APIs. Sem ele, criar um servidor com Node "puro" exigiria bem mais código.
 A ideia central da atividade é:
 
 -Criar um servidor web simples;
@@ -17,7 +18,7 @@ Ferramentas:
 
 *  Node.js - Ambiente que executa JavaScript fora do navegador - Permite rodar arquivos .js no terminal/servidor
 *  npm     - Gerenciador de pacotes do Node               - npm init -y cria o package.json; npm install baixa bibliotecas;
-*  ExpressFramework para criar servidores/APIs            - Simplifica a criação de rotas (app.get, app.post, etc.)
+*  Express - Framework para criar servidores/APIs            - Simplifica a criação de rotas (app.get, app.post, etc.)
 *  Nodemon          -  Ferramenta de desenvolvimento   - Reinicia o servidor automaticamente quando você salva um arquivo, sem precisar parar (ctrl+c) e rodar de novo
 *  Thunder          -  ClientExtensão do VS Code       -  Funciona como um "navegador para APIs" — permite testar rotas (GET, POST, etc.) e ver a resposta JSON formatada
 

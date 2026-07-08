@@ -1,4 +1,4 @@
-// =============================================
+
 // PROJETO 3 - Atividade sobre Rotas com Express.JS
 // Cria 4 rotas: /, /sobre, /contato, /empresa
 //
@@ -11,7 +11,7 @@
 //    http://localhost:3000/sobre
 //    http://localhost:3000/contato
 //    http://localhost:3000/empresa
-// =============================================
+
 
 const express = require('express');
 const app = express();

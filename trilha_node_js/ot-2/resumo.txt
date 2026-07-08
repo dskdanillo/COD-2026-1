@@ -1,4 +1,6 @@
-Node.js é um ambiente que permite rodar JavaScript fora do navegador — direto no seu computador ou servidor. Antes dele, JavaScript só rodava dentro do Chrome, Firefox, etc. Com o Node, você consegue criar servidores, manipular arquivos, acessar banco de dados, tudo com JS.
+Node.js é um ambiente que permite rodar JavaScript fora do navegador — direto no seu computador ou servidor. 
+antes dele, JavaScript só rodava dentro do Chrome, Firefox, etc. Com o Node, você consegue criar servidores, 
+manipular arquivos, acessar banco de dados, tudo com JS.
 NPM (Node Package Manager) é o gerenciador de pacotes do Node. Pensa nele como uma "loja de ferramentas": 
 quando você precisa de algo que o Node não tem por padrão (ex: trabalhar com datas, estilizar o terminal, 
 conectar a um banco), você "compra" (instala) um pacote do NPM com um único comando.

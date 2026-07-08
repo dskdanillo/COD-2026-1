@@ -30,7 +30,9 @@ app.get("/", (req, res) => {       // "/" é o caminho da rota (raiz do site); r
 });
 
 // app.post define uma ROTA do tipo POST (usada para ENVIAR/CRIAR dados no servidor)
-app.post("/novogame", (req, res) => {        // "/novogame" é o caminho dessa rota; só pode ser acessada via Thunder Client, Postman, etc (não pelo navegador digitando a URL)
+app.post("/novogame", (req, res) => {        // "/novogame" é o caminho dessa rota; só pode ser acessada via 
+                                            // Thunder Client, Postman, etc (não pelo navegador digitando a URL)
+
     let title = req.body.title;               // pega o campo "title" enviado no corpo (body) da requisição
     let studio = req.body.studio;             // pega o campo "studio" enviado no corpo da requisição
     let price = req.body.price;               // pega o campo "price" enviado no corpo da requisição
@@ -47,3 +49,39 @@ app.post("/novogame", (req, res) => {        // "/novogame" é o caminho dessa r
 app.listen(3080, () => {           // 3080 é o número da porta; o servidor ficará disponível em http://localhost:3080
     console.log("Servidor rodando!"); // mensagem exibida no terminal apenas para confirmar que o servidor subiu corretamente
 });
+
+/*3. Inicialize o projeto (cria o package.json):
+npm init -y
+
+4. Instale o Express:
+npm install express
+
+5. Instale o Nodemon globalmente (se ainda não tiver):
+npm install -g nodemon
+
+6. Rode o servidor:
+npx nodemon index.js
+
+Se tudo der certo, o terminal deve mostrar:
+[nodemon] starting `node index.js`
+Servidor rodando!
+Aí você acessa http://localhost:3080 no navegador (deve listar os jogos) e testa a rota POST http://localhost:3080/novogame pelo Thunder Client.
+
+2️ Agora, como inserir um jogo (passo a passo no Thunder Client)
+Passo 1: Clique no ícone do raio (Thunder Client) na lateral do VS Code
+Passo 2: Clique em "New Request"
+Passo 3: Mude o método de GET para POST (tem um menu dropdown do lado esquerdo da URL)
+Passo 4: Na barra de URL, digite:
+http://localhost:3080/novogame
+Passo 5: Clique na aba "Body" (logo abaixo da URL)
+Passo 6: Dentro de Body, clique na opção "JSON"
+Passo 7: No campo de texto que aparece, digite:
+json{
+  "title": "FIFA 19",
+  "studio": "EA",
+  "price": 25
+}
+Passo 8: Clique no botão "Send"
+Passo 9: Do lado direito deve aparecer a resposta OK
+Passo 10: Agora vá na outra aba (a rota GET, http://localhost:3080/) e clique em Send de novo — o jogo "FIFA 19" deve aparecer no final da lista!
+ */

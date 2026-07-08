@@ -1,9 +1,10 @@
-// =============================================
+
 // PROJETO 4 - Servidor embutido carregando index.html
-// =============================================
+
 
 var http = require("http");              // Importa o módulo HTTP do Node.js
-var fs   = require("fs");                // Importa o módulo FS (File System), usado para trabalhar com arquivos
+var fs   = require("fs");                // Importa o módulo FS (File System), usado para trabalhar 
+                                        // com arquivos
 
 http.createServer(function(request, response) { // Cria um servidor web
 

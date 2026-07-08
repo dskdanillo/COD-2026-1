@@ -60,3 +60,39 @@ app.put("/novogame/:index", (req, res) => {    // ":index" é um PARÂMETRO de r
 app.listen(3080, () => {           // 3080 é o número da porta; o servidor ficará disponível em http://localhost:3080
     console.log("Servidor rodando!"); // mensagem exibida no terminal apenas para confirmar que o servidor subiu corretamente
 });
+
+
+/*
+npm init -y
+npm install express
+npx nodemon index.js
+
+[nodemon] starting `node index.js`
+Servidor rodando!
+ Não feche esse terminal nem mexa nele — deixe rodando.
+
+4️ Ver os jogos atuais e seus índices
+Abra o Thunder Client (ícone do raio na lateral) → New Request:
+
+Método: GET
+URL: http://localhost:3080/
+Clique em Send
+
+Anote o índice de cada jogo (o 1º item é índice 0, o 2º é 1, etc).
+5️ Editar um jogo (repita esse passo 5 vezes, para 5 jogos diferentes)
+Crie uma New Request:
+
+Mude o método para PUT
+URL: http://localhost:3080/novogame/0 (troque o 0 pelo índice do jogo que vai editar)
+Clique na aba Body → escolha JSON
+Digite o novo jogo:
+
+json{
+  "title": "Nome do jogo novo",
+  "studio": "Estúdio novo",
+  "price": 50
+}
+
+Clique em Send
+
+A resposta já deve trazer a lista inteira atualizada. */

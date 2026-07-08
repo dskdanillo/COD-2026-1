@@ -1,4 +1,4 @@
-// =============================================
+
 // PROJETO 4 - Landing Page com Express.JS
 // Servidor que serve um arquivo index.html com W3CSS
 //
@@ -7,7 +7,7 @@
 // 2. npm install express
 // 3. npm start   (ou: node server.js)
 // 4. Abra: http://localhost:3000
-// =============================================
+
 
 const http    = require('http');     // Módulo HTTP nativo do Node
 const express = require('express');  // Framework Express

@@ -1,4 +1,4 @@
-// =============================================
+
 // PROJETO 2 - Criando servidor HTTP com Express.JS
 //
 // COMO RODAR:
@@ -6,13 +6,13 @@
 // 2. npm install express
 // 3. node index.js
 // 4. Abra: http://localhost:3000
-// =============================================
 
-// Importa o Express usando padrão CommonJS (require)
-const express = require('express');
 
-// Cria a instância do servidor Express
-const app = express();
+
+const express = require('express');   // Importa o Express usando padrão CommonJS (require)
+
+
+const app = express();      // Cria a instância do servidor Express
 
 // Define a rota principal '/'
 // app.get(rota, callback) → quando o usuário acessar '/', executa a função

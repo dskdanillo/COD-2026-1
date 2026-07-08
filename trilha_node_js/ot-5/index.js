@@ -1,4 +1,15 @@
-// carregando o express -> importamos o módulo "express" que instalamos via npm
+/*PARA RODAR:
+
+-npm init -y
+
+-npm install express
+
+-npm install -g nodemon
+
+-npx nodemon index.js
+*/
+
+// carrega o express - importa o módulo "express" que instala via npm
 const express = require("express"); // require() é a forma do Node de importar bibliotecas/módulos
 
 // instancio o express e carrego a biblioteca do express dentro dessa const app
@@ -13,7 +24,7 @@ let games = [
     { title: "COD", studio: "Activision", price: 200 },
     { title: "Minecraft", studio: "Mojang", price: 80 },
     { title: "Halo", studio: "Microsoft", price: 90 },
-    { title: "GTA V", studio: "Rockstar Games", price: 70 },         // jogos adicionados para completar o mínimo de 10
+    { title: "GTA V", studio: "Rockstar Games", price: 70 },         
     { title: "The Witcher 3", studio: "CD Projekt Red", price: 50 },
     { title: "FIFA 24", studio: "EA Sports", price: 250 },
     { title: "League of Legends", studio: "Riot", price: 0 },

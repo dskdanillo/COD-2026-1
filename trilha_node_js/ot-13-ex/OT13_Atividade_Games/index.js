@@ -1,14 +1,14 @@
-// 1. Importa o módulo Express, que já foi instalado via npm install express
+// Importa o módulo Express, que já foi instalado via npm install express
 const express = require("express");
 
-// 2. Cria a aplicação (o "servidor") a partir do Express
+// Cria a aplicação (o "servidor") a partir do Express
 const app = express();
 
-// 3. Habilita o Express para entender requisições com corpo em JSON
+// Habilita o Express para entender requisições com corpo em JSON
 //    (necessário para as rotas POST e PUT que recebem dados)
 app.use(express.json());
 
-// 4. Array que simula nosso "banco de dados" com 10 jogos cadastrados
+// Array que simula nosso "banco de dados" com 10 jogos cadastrados
 //    Cada posição do array é um índice: 0, 1, 2, 3 ... 9
 const games = [
   { title: "Sea of Thieves", studio: "Rare",       price: 30  }, // índice 0
@@ -24,9 +24,9 @@ const games = [
 ];
 
 
-// NOVIDADE DA OT 13: função de busca por título ou estúdio
+// OT 13: função de busca por título ou estúdio
 
-// Assim como fizemos na API de UFs, criamos uma função separada para deixar o
+// como API de UFs, criamos uma função separada para deixar o
 // código organizado. Ela recebe o termo digitado (termoBusca) e devolve um NOVO
 // array só com os jogos cujo título OU estúdio contenham esse termo.
 const buscarGames = (termoBusca) => {

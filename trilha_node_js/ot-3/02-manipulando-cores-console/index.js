@@ -1,4 +1,4 @@
-// =============================================
+
 // PROJETO 2 - Cores no Console.log
 // Usando a biblioteca cli-color para estilizar o terminal
 //
@@ -8,8 +8,8 @@
 // 3. node index.js
 // =============================================
 
-// Chamamos a biblioteca cli-color com require()
-var clc = require("cli-color");
+
+var clc = require("cli-color");     // Chamamos a biblioteca cli-color com require()
 
 // ---- Atalhos de estilo para tipos de mensagem ----
 var error  = clc.red.bold;    // Vermelho + negrito  → representa Erros
@@ -48,10 +48,10 @@ console.log(notice("Notice"));
 
 // ---- Tabela formatada com colunas ----
 
-process.stdout.write(                          // Escreve o conteúdo diretamente no terminal sem adicionar quebra de linha automática
-    clc.columns([                              // Organiza os dados em colunas alinhadas automaticamente
+process.stdout.write(                // Escreve o conteúdo diretamente no terminal sem adicionar quebra de linha automática
+    clc.columns([                   // Organiza os dados em colunas alinhadas automaticamente
 
-        [                                      // Início da primeira linha da tabela (cabeçalho)
+        [                               // Início da primeira linha da tabela (cabeçalho)
             clc.bold("First Name"),     // Exibe o texto "First Name" em negrito
             clc.bold("Last Name"),      // Exibe o texto "Last Name" em negrito
             clc.bold("Age")             // Exibe o texto "Age" em negrito
