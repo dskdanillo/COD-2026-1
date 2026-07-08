@@ -94,8 +94,8 @@ app.get('/deletar/:id', (req, res) => {   // :id é um parâmetro dinâmico na U
 });
 
 
-app.listen(5000, () => {   // sobe o servidor na porta 5000.
-  console.log('Servidor rodando em http://localhost:5000');
+app.listen(3030, () => {   // sobe o servidor na porta 5000.
+  console.log('Servidor rodando em http://localhost:3030');
 });
 
 
